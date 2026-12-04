@@ -2,4 +2,4 @@
 
 Public legal documents for Neareng apps (including NarrAI).
 
-- [Privacy policy](./privacy-policy)
+- [Privacy policy](./privacy-policy.md)
