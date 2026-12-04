@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NarrAI Terms of Use · Neareng</title>
+  <meta name="description" content="Terms of use for the NarrAI Android app by Neareng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --surface: #fffdf8;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #e4dccf;
+      --accent: #0f5c4c;
+      --accent-soft: #e4f0ec;
+      --shadow: 0 12px 40px rgba(28, 25, 21, 0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #efe6d6 0, transparent 42%),
+        linear-gradient(180deg, #fbf8f2 0%, var(--bg) 100%);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
+    .shell {
+      width: min(calc(100% - 2rem), 56rem);
+      margin: 0 auto;
+      padding: 1.25rem 0 4rem;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(247, 243, 236, 0.88);
+      border-bottom: 1px solid rgba(228, 220, 207, 0.85);
+      margin: 0 -1rem 1.5rem;
+      padding: 0.85rem 1rem 1rem;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .brand {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+    .doc-links { display: flex; flex-wrap: wrap; gap: 0.85rem; font-weight: 600; }
+    .lang-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .lang-nav button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-nav button:hover { border-color: #cbbfaa; }
+    .lang-nav button[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow);
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+    }
+    .meta {
+      display: grid;
+      gap: 0.35rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+    .meta strong { color: var(--ink); font-weight: 600; }
+    .panel { display: none; }
+    .panel.is-active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 2.5vw, 1.85rem);
+      box-shadow: var(--shadow);
+    }
+    .lede {
+      font-size: 1.08rem;
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+    }
+    .card h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.2rem;
+      margin: 1.6rem 0 0.55rem;
+      letter-spacing: -0.02em;
+    }
+    .card h2:first-of-type { margin-top: 0; }
+    .card ul { margin: 0.35rem 0 0; padding-left: 1.15rem; }
+    .card li { margin: 0.45rem 0; }
+    .back-top {
+      display: inline-flex;
+      margin-top: 1.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 0.55rem 0.95rem;
+    }
+    footer {
+      margin-top: 1.75rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .lang-nav button { flex: 1 1 calc(50% - 0.45rem); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand-row">
+        <div class="brand">Neareng <span>· NarrAI</span></div>
+        <div class="doc-links">
+          <a href="../">Legal home</a>
+          <a href="../privacy-policy/">Privacy policy</a>
+        </div>
+      </div>
+      <nav class="lang-nav" aria-label="Language">
+        <button type="button" data-lang="en" aria-selected="true">English</button>
+        <button type="button" data-lang="pt">Português</button>
+        <button type="button" data-lang="fr">Français</button>
+        <button type="button" data-lang="es">Español</button>
+        <button type="button" data-lang="it">Italiano</button>
+        <button type="button" data-lang="de">Deutsch</button>
+      </nav>
+    </div>
+
+    <section class="hero">
+      <h1 id="doc-title">NarrAI Terms of Use</h1>
+      <p class="meta" id="doc-meta"></p>
+    </section>
+
+    <article id="en" class="panel is-active card" lang="en">
+      <p class="lede">These Terms of Use (“Terms”) govern your use of the NarrAI Android app and related Neareng services. By downloading, accessing, or using NarrAI, you agree to these Terms.</p>
+
+      <h2>1. Who we are</h2>
+      <p>NarrAI is provided by Neareng (“we”, “us”). Contact: <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>2. The service</h2>
+      <p>NarrAI lets you import books you already have (such as EPUB, PDF, or text), read them, and generate narration using on-device voices and optional Premium cloud AI narration. Some features work without an account; sync, purchase restore, and Premium cloud generation may require sign-in.</p>
+
+      <h2>3. Eligibility</h2>
+      <p>You must be at least 13 years old (or the minimum digital-consent age in your country) to use NarrAI. If you use NarrAI on behalf of an organization, you represent that you have authority to bind that organization.</p>
+
+      <h2>4. Your content and rights</h2>
+      <ul>
+        <li>You are responsible for the books and files you import and for having the rights needed to use them with NarrAI (including personal, licensed, or public-domain materials as applicable).</li>
+        <li>You retain ownership of your imported files and your annotations.</li>
+        <li>When you use Premium cloud narration, you grant us a limited license to process the passage text you submit solely to generate and deliver the audio you requested and to operate/secure that service.</li>
+        <li>Do not upload or generate content that you are not allowed to use, or that is illegal, infringing, or harmful.</li>
+      </ul>
+
+      <h2>5. Accounts</h2>
+      <p>If you create an account (Google or email/password), you must provide accurate information and keep your credentials secure. You are responsible for activity under your account. We may suspend or terminate accounts that violate these Terms or create security/abuse risk.</p>
+
+      <h2>6. Purchases, credits, and subscriptions</h2>
+      <ul>
+        <li>Digital purchases (for example credit packs or unlocks) are processed by Google Play. Google’s payment terms apply to billing, taxes, refunds, and chargebacks.</li>
+        <li>Credits and unlocks are licensed for use in NarrAI and have no cash value outside the app unless required by law.</li>
+        <li>Feature availability, credit rates, and product offerings may change. We will describe material changes in the app or store listing when practical.</li>
+      </ul>
+
+      <h2>7. AI-generated output</h2>
+      <p>Narration and related AI outputs may contain errors, unexpected phrasing, or imperfect voice quality. Outputs are provided for personal listening/reading assistance. You should not rely on NarrAI for safety-critical, legal, medical, or other professional advice.</p>
+
+      <h2>8. Acceptable use</h2>
+      <p>You agree not to: misuse the service; attempt unauthorized access; reverse engineer except where allowed by law; overload or disrupt our systems; use NarrAI to infringe others’ rights; or use the service for unlawful purposes.</p>
+
+      <h2>9. Our intellectual property</h2>
+      <p>NarrAI, its branding, software, and documentation are owned by Neareng or its licensors. These Terms do not transfer ownership of our IP to you. We grant you a personal, non-exclusive, non-transferable license to use the app as provided through Google Play.</p>
+
+      <h2>10. Privacy</h2>
+      <p>Our <a href="../privacy-policy/">Privacy Policy</a> explains how we process personal data. By using NarrAI, you also acknowledge that policy.</p>
+
+      <h2>11. Third-party services</h2>
+      <p>NarrAI relies on third parties such as Google (Play Billing, Firebase) and cloud infrastructure for Premium jobs. Their terms and availability may affect parts of the service.</p>
+
+      <h2>12. Disclaimers</h2>
+      <p>NarrAI is provided “as is” and “as available” to the maximum extent permitted by law. We do not warrant uninterrupted or error-free operation, or that generated audio will meet every expectation.</p>
+
+      <h2>13. Limitation of liability</h2>
+      <p>To the maximum extent permitted by law, Neareng is not liable for indirect, incidental, special, consequential, or punitive damages, or for lost profits, data, or goodwill, arising from your use of NarrAI. Our total liability for any claim relating to the service is limited to the greater of (a) the amount you paid us for NarrAI digital goods in the 12 months before the claim or (b) USD 50, unless mandatory consumer law requires otherwise.</p>
+
+      <h2>14. Changes and termination</h2>
+      <p>We may update these Terms. The effective date will change when we do. Continued use after an update constitutes acceptance where allowed by law. You may stop using NarrAI at any time. We may modify or discontinue features with reasonable notice when practical.</p>
+
+      <h2>15. Governing law</h2>
+      <p>These Terms are governed by the laws of Brazil, without regard to conflict-of-law rules, except that mandatory consumer protections in your country of residence still apply where required.</p>
+
+      <h2>16. Contact</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Back to language selection</a>
+    </article>
+
+    <article id="pt" class="panel card" lang="pt-BR" hidden>
+      <p class="lede">Estes Termos de Uso (“Termos”) regem o uso do app Android NarrAI e dos serviços relacionados da Neareng. Ao baixar, acessar ou usar o NarrAI, você concorda com estes Termos.</p>
+
+      <h2>1. Quem somos</h2>
+      <p>O NarrAI é fornecido pela Neareng (“nós”). Contato: <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>2. O serviço</h2>
+      <p>O NarrAI permite importar livros que você já possui (como EPUB, PDF ou texto), lê-los e gerar narração com vozes no dispositivo e, opcionalmente, narração Premium na nuvem. Alguns recursos funcionam sem conta; sync, restauração de compras e geração Premium podem exigir login.</p>
+
+      <h2>3. Elegibilidade</h2>
+      <p>Você deve ter pelo menos 13 anos (ou a idade mínima de consentimento digital no seu país) para usar o NarrAI. Se usar em nome de uma organização, declara ter autoridade para vinculá-la.</p>
+
+      <h2>4. Seu conteúdo e direitos</h2>
+      <ul>
+        <li>Você é responsável pelos livros/arquivos que importa e por ter os direitos necessários para usá-los no NarrAI.</li>
+        <li>Você mantém a titularidade dos arquivos importados e das anotações.</li>
+        <li>Ao usar narração Premium na nuvem, você nos concede licença limitada para processar o texto das passagens apenas para gerar/entregar o áudio solicitado e operar/proteger o serviço.</li>
+        <li>Não envie conteúdo ilegal, infrator ou que você não tenha direito de usar.</li>
+      </ul>
+
+      <h2>5. Contas</h2>
+      <p>Se criar uma conta (Google ou e-mail/senha), forneça informações corretas e proteja suas credenciais. Você é responsável pela atividade na conta. Podemos suspender ou encerrar contas que violem estes Termos ou gerem risco de abuso/segurança.</p>
+
+      <h2>6. Compras, créditos e assinaturas</h2>
+      <ul>
+        <li>Compras digitais são processadas pelo Google Play. Aplicam-se os termos de pagamento do Google (cobrança, impostos, reembolsos).</li>
+        <li>Créditos e desbloqueios são licenciados para uso no NarrAI e não têm valor em dinheiro fora do app, salvo exigência legal.</li>
+        <li>Disponibilidade de recursos, taxas de crédito e ofertas podem mudar.</li>
+      </ul>
+
+      <h2>7. Saídas de IA</h2>
+      <p>A narração e outros resultados de IA podem conter erros ou qualidade variável. Não use o NarrAI como aconselhamento jurídico, médico ou profissional crítico.</p>
+
+      <h2>8. Uso aceitável</h2>
+      <p>Você concorda em não: abusar do serviço; tentar acesso não autorizado; fazer engenharia reversa além do permitido por lei; sobrecarregar sistemas; infringir direitos de terceiros; ou usar o serviço para fins ilícitos.</p>
+
+      <h2>9. Nossa propriedade intelectual</h2>
+      <p>O NarrAI, marca, software e documentação pertencem à Neareng ou licenciadores. Concedemos licença pessoal, não exclusiva e intransferível para usar o app conforme disponibilizado no Google Play.</p>
+
+      <h2>10. Privacidade</h2>
+      <p>Nossa <a href="../privacy-policy/">Política de Privacidade</a> explica o tratamento de dados. Ao usar o NarrAI, você também reconhece essa política.</p>
+
+      <h2>11. Serviços de terceiros</h2>
+      <p>O NarrAI depende de terceiros (por exemplo Google Play Billing, Firebase e infraestrutura cloud). Seus termos e disponibilidade podem afetar partes do serviço.</p>
+
+      <h2>12. Isenções</h2>
+      <p>O NarrAI é fornecido “como está” e “conforme disponível”, na máxima extensão permitida por lei.</p>
+
+      <h2>13. Limitação de responsabilidade</h2>
+      <p>Na máxima extensão permitida por lei, a Neareng não responde por danos indiretos, incidentais, especiais, consequenciais ou lucros cessantes decorrentes do uso do NarrAI. Nossa responsabilidade total fica limitada ao maior valor entre (a) o que você nos pagou por bens digitais do NarrAI nos 12 meses anteriores à reclamação ou (b) USD 50, salvo proteção consumerista obrigatória em contrário.</p>
+
+      <h2>14. Alterações e encerramento</h2>
+      <p>Podemos atualizar estes Termos. O uso contínuo após atualização pode significar aceitação, quando a lei permitir. Você pode parar de usar o NarrAI a qualquer momento.</p>
+
+      <h2>15. Lei aplicável</h2>
+      <p>Estes Termos são regidos pelas leis do Brasil, sem prejuízo de proteções consumeristas obrigatórias do seu país de residência.</p>
+
+      <h2>16. Contato</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Voltar à seleção de idioma</a>
+    </article>
+
+    <article id="fr" class="panel card" lang="fr" hidden>
+      <p class="lede">Les présentes Conditions d’utilisation (« Conditions ») régissent votre usage de l’application Android NarrAI et des services Neareng associés. En téléchargeant, accédant ou utilisant NarrAI, vous acceptez ces Conditions.</p>
+
+      <h2>1. Qui nous sommes</h2>
+      <p>NarrAI est fourni par Neareng (« nous »). Contact : <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>2. Le service</h2>
+      <p>NarrAI permet d’importer des livres que vous possédez déjà, de les lire et de générer une narration sur l’appareil ou en Premium cloud. Certaines fonctions marchent sans compte ; la sync, la restauration d’achats et la génération Premium peuvent exiger une connexion.</p>
+
+      <h2>3. Éligibilité</h2>
+      <p>Vous devez avoir au moins 13 ans (ou l’âge minimum de consentement numérique de votre pays).</p>
+
+      <h2>4. Votre contenu et vos droits</h2>
+      <ul>
+        <li>Vous êtes responsable des fichiers importés et des droits nécessaires pour les utiliser avec NarrAI.</li>
+        <li>Vous conservez la propriété de vos fichiers et annotations.</li>
+        <li>Pour la narration Premium cloud, vous nous accordez une licence limitée pour traiter le texte des passages uniquement afin de produire/livrer l’audio demandé et d’exploiter/sécuriser le service.</li>
+      </ul>
+
+      <h2>5. Comptes</h2>
+      <p>Si vous créez un compte, fournissez des informations exactes et protégez vos identifiants. Nous pouvons suspendre les comptes en cas de violation ou de risque d’abus.</p>
+
+      <h2>6. Achats et crédits</h2>
+      <p>Les achats numériques passent par Google Play. Les crédits/déblocages sont licenciés pour NarrAI et n’ont pas de valeur monétaire hors de l’app, sauf obligation légale.</p>
+
+      <h2>7. Sorties d’IA</h2>
+      <p>Les sorties d’IA peuvent contenir des erreurs. Ne vous fiez pas à NarrAI pour des conseils juridiques, médicaux ou critiques.</p>
+
+      <h2>8. Usage acceptable</h2>
+      <p>N’abusez pas du service, n’y accédez pas sans autorisation, ne portez pas atteinte aux droits de tiers et n’utilisez pas NarrAI à des fins illégales.</p>
+
+      <h2>9. Propriété intellectuelle</h2>
+      <p>NarrAI et ses éléments appartiennent à Neareng ou à ses concédants. Licence personnelle, non exclusive et non transférable via Google Play.</p>
+
+      <h2>10. Confidentialité</h2>
+      <p>Voir notre <a href="../privacy-policy/">Politique de confidentialité</a>.</p>
+
+      <h2>11. Tiers</h2>
+      <p>Le service dépend de prestataires (Google Play, Firebase, cloud). Leur disponibilité peut affecter NarrAI.</p>
+
+      <h2>12. Avertissements</h2>
+      <p>NarrAI est fourni « en l’état » et « selon disponibilité », dans les limites autorisées par la loi.</p>
+
+      <h2>13. Limitation de responsabilité</h2>
+      <p>Dans les limites légales, Neareng n’est pas responsable des dommages indirects. La responsabilité totale est limitée au plus élevé entre (a) les sommes payées pour des biens numériques NarrAI sur 12 mois ou (b) 50 USD, sauf droit de la consommation impératif.</p>
+
+      <h2>14. Modifications</h2>
+      <p>Nous pouvons mettre à jour ces Conditions. L’usage continu peut valoir acceptation lorsque la loi le permet.</p>
+
+      <h2>15. Droit applicable</h2>
+      <p>Droit brésilien, sans préjudice des protections consommateurs obligatoires de votre pays de résidence.</p>
+
+      <h2>16. Contact</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Retour au choix de langue</a>
+    </article>
+
+    <article id="es" class="panel card" lang="es" hidden>
+      <p class="lede">Estos Términos de uso (“Términos”) rigen el uso de la app Android NarrAI y los servicios relacionados de Neareng. Al descargar, acceder o usar NarrAI, aceptas estos Términos.</p>
+
+      <h2>1. Quiénes somos</h2>
+      <p>NarrAI es proporcionado por Neareng (“nosotros”). Contacto: <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>2. El servicio</h2>
+      <p>NarrAI permite importar libros que ya tienes, leerlos y generar narración en el dispositivo u opcionalmente Premium en la nube. Algunas funciones funcionan sin cuenta; la sync, restauración de compras y generación Premium pueden requerir inicio de sesión.</p>
+
+      <h2>3. Elegibilidad</h2>
+      <p>Debes tener al menos 13 años (o la edad mínima de consentimiento digital de tu país).</p>
+
+      <h2>4. Tu contenido y derechos</h2>
+      <ul>
+        <li>Eres responsable de los archivos que importas y de tener los derechos necesarios para usarlos con NarrAI.</li>
+        <li>Conservas la titularidad de tus archivos y anotaciones.</li>
+        <li>En narración Premium en la nube, nos otorgas una licencia limitada para procesar el texto de los pasajes solo para generar/entregar el audio solicitado y operar/proteger el servicio.</li>
+      </ul>
+
+      <h2>5. Cuentas</h2>
+      <p>Si creas una cuenta, facilita información exacta y protege tus credenciales. Podemos suspender cuentas por incumplimiento o riesgo de abuso.</p>
+
+      <h2>6. Compras y créditos</h2>
+      <p>Las compras digitales las procesa Google Play. Los créditos/desbloqueos se licencian para NarrAI y no tienen valor monetario fuera de la app, salvo obligación legal.</p>
+
+      <h2>7. Resultados de IA</h2>
+      <p>Los resultados de IA pueden contener errores. No uses NarrAI como asesoramiento jurídico, médico o profesional crítico.</p>
+
+      <h2>8. Uso aceptable</h2>
+      <p>No abuses del servicio, no accedas sin autorización, no infrinjas derechos de terceros ni uses NarrAI con fines ilícitos.</p>
+
+      <h2>9. Propiedad intelectual</h2>
+      <p>NarrAI y sus elementos pertenecen a Neareng o sus licenciantes. Licencia personal, no exclusiva e intransferible a través de Google Play.</p>
+
+      <h2>10. Privacidad</h2>
+      <p>Consulta nuestra <a href="../privacy-policy/">Política de privacidad</a>.</p>
+
+      <h2>11. Terceros</h2>
+      <p>El servicio depende de terceros (Google Play, Firebase, cloud). Su disponibilidad puede afectar NarrAI.</p>
+
+      <h2>12. Exenciones</h2>
+      <p>NarrAI se ofrece “tal cual” y “según disponibilidad”, en la máxima medida permitida por la ley.</p>
+
+      <h2>13. Limitación de responsabilidad</h2>
+      <p>En la máxima medida legal, Neareng no responde por daños indirectos. La responsabilidad total se limita al mayor entre (a) lo pagado por bienes digitales de NarrAI en 12 meses o (b) USD 50, salvo normativa de consumo imperativa.</p>
+
+      <h2>14. Cambios</h2>
+      <p>Podemos actualizar estos Términos. El uso continuado puede implicar aceptación cuando la ley lo permita.</p>
+
+      <h2>15. Ley aplicable</h2>
+      <p>Leyes de Brasil, sin perjuicio de protecciones de consumo obligatorias de tu país de residencia.</p>
+
+      <h2>16. Contacto</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Volver a la selección de idioma</a>
+    </article>
+
+    <article id="it" class="panel card" lang="it" hidden>
+      <p class="lede">I presenti Termini di utilizzo (“Termini”) regolano l’uso dell’app Android NarrAI e dei servizi Neareng correlati. Scaricando, accedendo o usando NarrAI, accetti questi Termini.</p>
+
+      <h2>1. Chi siamo</h2>
+      <p>NarrAI è fornito da Neareng (“noi”). Contatto: <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>2. Il servizio</h2>
+      <p>NarrAI consente di importare libri già in tuo possesso, leggerli e generare narrazione sul dispositivo o, in opzione, Premium nel cloud. Alcune funzioni funzionano senza account; sync, ripristino acquisti e generazione Premium possono richiedere l’accesso.</p>
+
+      <h2>3. Idoneità</h2>
+      <p>Devi avere almeno 13 anni (o l’età minima di consenso digitale del tuo Paese).</p>
+
+      <h2>4. I tuoi contenuti e diritti</h2>
+      <ul>
+        <li>Sei responsabile dei file importati e dei diritti necessari per usarli con NarrAI.</li>
+        <li>Mantieni la titolarità di file e annotazioni.</li>
+        <li>Per la narrazione Premium cloud, ci concedi una licenza limitata a elaborare il testo dei passaggi solo per generare/consegnare l’audio richiesto e gestire/proteggere il servizio.</li>
+      </ul>
+
+      <h2>5. Account</h2>
+      <p>Se crei un account, fornisci dati corretti e proteggi le credenziali. Possiamo sospendere account in caso di violazione o rischio di abuso.</p>
+
+      <h2>6. Acquisti e crediti</h2>
+      <p>Gli acquisti digitali sono gestiti da Google Play. Crediti/sblocchi sono concessi in licenza per NarrAI e non hanno valore monetario fuori dall’app, salvo obblighi di legge.</p>
+
+      <h2>7. Output di IA</h2>
+      <p>Gli output di IA possono contenere errori. Non usare NarrAI per consulenza legale, medica o professionale critica.</p>
+
+      <h2>8. Uso accettabile</h2>
+      <p>Non abusare del servizio, non accedere senza autorizzazione, non violare diritti di terzi e non usare NarrAI per scopi illeciti.</p>
+
+      <h2>9. Proprietà intellettuale</h2>
+      <p>NarrAI e i suoi elementi appartengono a Neareng o ai suoi licenzianti. Licenza personale, non esclusiva e non trasferibile tramite Google Play.</p>
+
+      <h2>10. Privacy</h2>
+      <p>Consulta la nostra <a href="../privacy-policy/">Informativa sulla privacy</a>.</p>
+
+      <h2>11. Terzi</h2>
+      <p>Il servizio dipende da terzi (Google Play, Firebase, cloud). La loro disponibilità può influire su NarrAI.</p>
+
+      <h2>12. Dichiarazioni di non responsabilità</h2>
+      <p>NarrAI è fornito “così com’è” e “come disponibile”, nei limiti consentiti dalla legge.</p>
+
+      <h2>13. Limitazione di responsabilità</h2>
+      <p>Nei limiti di legge, Neareng non risponde di danni indiretti. La responsabilità totale è limitata al maggiore tra (a) quanto pagato per beni digitali NarrAI in 12 mesi o (b) USD 50, salvo norme consumeristiche imperative.</p>
+
+      <h2>14. Modifiche</h2>
+      <p>Possiamo aggiornare questi Termini. L’uso continuato può valere come accettazione ove consentito.</p>
+
+      <h2>15. Legge applicabile</h2>
+      <p>Legge brasiliana, fatti salvi i diritti dei consumatori obbligatori del Paese di residenza.</p>
+
+      <h2>16. Contatto</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Torna alla selezione della lingua</a>
+    </article>
+
+    <article id="de" class="panel card" lang="de" hidden>
+      <p class="lede">Diese Nutzungsbedingungen (“Bedingungen”) regeln die Nutzung der Android-App NarrAI und zugehöriger Neareng-Dienste. Mit Download, Zugriff oder Nutzung von NarrAI stimmen Sie diesen Bedingungen zu.</p>
+
+      <h2>1. Wer wir sind</h2>
+      <p>NarrAI wird von Neareng (“wir”) bereitgestellt. Kontakt: <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>2. Der Dienst</h2>
+      <p>NarrAI ermöglicht den Import eigener Bücher, das Lesen sowie Geräte-Erzählung und optional Premium-Cloud-Erzählung. Einige Funktionen funktionieren ohne Konto; Sync, Kaufwiederherstellung und Premium-Erzeugung können eine Anmeldung erfordern.</p>
+
+      <h2>3. Berechtigung</h2>
+      <p>Sie müssen mindestens 13 Jahre alt sein (oder das digitale Mindestalter Ihres Landes erreichen).</p>
+
+      <h2>4. Ihre Inhalte und Rechte</h2>
+      <ul>
+        <li>Sie sind für importierte Dateien und die erforderlichen Nutzungsrechte verantwortlich.</li>
+        <li>Sie behalten das Eigentum an Dateien und Annotationen.</li>
+        <li>Bei Premium-Cloud-Erzählung gewähren Sie uns eine beschränkte Lizenz, Abschnittstext nur zur Erzeugung/Bereitstellung des angeforderten Audios und zum Betrieb/Schutz des Dienstes zu verarbeiten.</li>
+      </ul>
+
+      <h2>5. Konten</h2>
+      <p>Bei Kontoerstellung müssen Angaben korrekt sein und Zugangsdaten geschützt werden. Wir können Konten bei Verstößen oder Missbrauchsrisiko sperren.</p>
+
+      <h2>6. Käufe und Credits</h2>
+      <p>Digitale Käufe laufen über Google Play. Credits/Freischaltungen sind für NarrAI lizenziert und haben außerhalb der App keinen Geldwert, sofern gesetzlich nicht anders vorgeschrieben.</p>
+
+      <h2>7. KI-Ausgaben</h2>
+      <p>KI-Ausgaben können Fehler enthalten. Verlassen Sie sich nicht auf NarrAI für rechtliche, medizinische oder kritische Beratung.</p>
+
+      <h2>8. Zulässige Nutzung</h2>
+      <p>Kein Missbrauch, kein unbefugter Zugriff, keine Rechteverletzung Dritter und keine rechtswidrige Nutzung.</p>
+
+      <h2>9. Geistiges Eigentum</h2>
+      <p>NarrAI und zugehörige Elemente gehören Neareng oder Lizenzgebern. Persönliche, nicht ausschließliche, nicht übertragbare Lizenz über Google Play.</p>
+
+      <h2>10. Datenschutz</h2>
+      <p>Siehe unsere <a href="../privacy-policy/">Datenschutzerklärung</a>.</p>
+
+      <h2>11. Dritte</h2>
+      <p>Der Dienst hängt von Dritten ab (Google Play, Firebase, Cloud). Deren Verfügbarkeit kann NarrAI beeinflussen.</p>
+
+      <h2>12. Haftungsausschlüsse</h2>
+      <p>NarrAI wird „wie besehen“ und „wie verfügbar“ bereitgestellt, soweit gesetzlich zulässig.</p>
+
+      <h2>13. Haftungsbeschränkung</h2>
+      <p>Soweit gesetzlich zulässig haftet Neareng nicht für indirekte Schäden. Die Gesamthaftung ist auf den höheren Betrag von (a) Zahlungen für NarrAI-Digitalgüter in 12 Monaten oder (b) USD 50 begrenzt, vorbehaltlich zwingenden Verbraucherschutzes.</p>
+
+      <h2>14. Änderungen</h2>
+      <p>Wir können diese Bedingungen aktualisieren. Fortgesetzte Nutzung kann als Zustimmung gelten, soweit gesetzlich zulässig.</p>
+
+      <h2>15. Anwendbares Recht</h2>
+      <p>Recht Brasiliens, unbeschadet zwingender Verbraucherschutzrechte Ihres Wohnsitzlandes.</p>
+
+      <h2>16. Kontakt</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Zurück zur Sprachauswahl</a>
+    </article>
+
+    <footer>© Neareng · NarrAI terms of use</footer>
+  </div>
+
+  <script>
+    (function () {
+      var titles = {
+        en: "NarrAI Terms of Use",
+        pt: "Termos de Uso do NarrAI",
+        fr: "Conditions d’utilisation NarrAI",
+        es: "Términos de uso de NarrAI",
+        it: "Termini di utilizzo di NarrAI",
+        de: "Nutzungsbedingungen von NarrAI"
+      };
+      var metas = {
+        en: [["Effective date", "2026-12-04"], ["Provider", "Neareng (“we”, “us”)"], ["Contact", "narrai.support@neareng.com"]],
+        pt: [["Data de vigência", "2026-12-04"], ["Fornecedor", "Neareng (“nós”)"], ["Contato", "narrai.support@neareng.com"]],
+        fr: [["Date d’effet", "2026-12-04"], ["Fournisseur", "Neareng (« nous »)"], ["Contact", "narrai.support@neareng.com"]],
+        es: [["Fecha de entrada en vigor", "2026-12-04"], ["Proveedor", "Neareng (« nosotros »)"], ["Contacto", "narrai.support@neareng.com"]],
+        it: [["Data di efficacia", "2026-12-04"], ["Fornitore", "Neareng (« noi »)"], ["Contatto", "narrai.support@neareng.com"]],
+        de: [["Gültig ab", "2026-12-04"], ["Anbieter", "Neareng („wir“)"], ["Kontakt", "narrai.support@neareng.com"]]
+      };
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".lang-nav button"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+      var titleEl = document.getElementById("doc-title");
+      var metaEl = document.getElementById("doc-meta");
+
+      function renderMeta(lang) {
+        var rows = metas[lang] || metas.en;
+        metaEl.innerHTML = rows.map(function (row, index) {
+          if (index === 2) {
+            return "<span><strong>" + row[0] + ":</strong> <a href=\"mailto:" + row[1] + "\">" + row[1] + "</a></span>";
+          }
+          return "<span><strong>" + row[0] + ":</strong> " + row[1] + "</span>";
+        }).join("");
+      }
+
+      function setLang(lang, pushHash) {
+        if (!titles[lang]) lang = "en";
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-selected", btn.getAttribute("data-lang") === lang ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          var active = panel.id === lang;
+          panel.classList.toggle("is-active", active);
+          if (active) panel.removeAttribute("hidden");
+          else panel.setAttribute("hidden", "");
+        });
+        titleEl.textContent = titles[lang];
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+        document.title = titles[lang] + " · Neareng";
+        renderMeta(lang);
+        if (pushHash) history.replaceState(null, "", "#" + lang);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-lang"), true);
+        });
+      });
+
+      setLang((location.hash || "#en").replace("#", ""), false);
+    })();
+  </script>
+</body>
+</html>
