@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NarrAI Data Deletion Request · Neareng</title>
+  <meta name="description" content="How to request deletion of NarrAI account and cloud data from Neareng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --surface: #fffdf8;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #e4dccf;
+      --accent: #0f5c4c;
+      --accent-soft: #e4f0ec;
+      --shadow: 0 12px 40px rgba(28, 25, 21, 0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #efe6d6 0, transparent 42%),
+        linear-gradient(180deg, #fbf8f2 0%, var(--bg) 100%);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
+    .shell {
+      width: min(calc(100% - 2rem), 56rem);
+      margin: 0 auto;
+      padding: 1.25rem 0 4rem;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(247, 243, 236, 0.88);
+      border-bottom: 1px solid rgba(228, 220, 207, 0.85);
+      margin: 0 -1rem 1.5rem;
+      padding: 0.85rem 1rem 1rem;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+    .brand {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+    .doc-links { display: flex; flex-wrap: wrap; gap: 0.85rem; font-weight: 600; }
+    .lang-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .lang-nav button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-nav button:hover { border-color: #cbbfaa; }
+    .lang-nav button[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow);
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+    }
+    .meta {
+      display: grid;
+      gap: 0.35rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+    .meta strong { color: var(--ink); font-weight: 600; }
+    .panel { display: none; }
+    .panel.is-active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 2.5vw, 1.85rem);
+      box-shadow: var(--shadow);
+    }
+    .lede {
+      font-size: 1.08rem;
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+    }
+    .card h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.2rem;
+      margin: 1.6rem 0 0.55rem;
+      letter-spacing: -0.02em;
+    }
+    .card h2:first-of-type { margin-top: 0; }
+    .card ol, .card ul { margin: 0.35rem 0 0; padding-left: 1.15rem; }
+    .card li { margin: 0.45rem 0; }
+    .callout {
+      margin: 1.1rem 0 0;
+      padding: 0.95rem 1rem;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid #cfe3dc;
+    }
+    .callout a { font-weight: 700; }
+    .back-top {
+      display: inline-flex;
+      margin-top: 1.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 0.55rem 0.95rem;
+    }
+    footer {
+      margin-top: 1.75rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .lang-nav button { flex: 1 1 calc(50% - 0.45rem); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand-row">
+        <div class="brand">Neareng <span>· NarrAI</span></div>
+        <div class="doc-links">
+          <a href="../">Legal home</a>
+          <a href="../privacy-policy/">Privacy policy</a>
+        </div>
+      </div>
+      <nav class="lang-nav" aria-label="Language">
+        <button type="button" data-lang="en" aria-selected="true">English</button>
+        <button type="button" data-lang="pt">Português</button>
+        <button type="button" data-lang="fr">Français</button>
+        <button type="button" data-lang="es">Español</button>
+        <button type="button" data-lang="it">Italiano</button>
+        <button type="button" data-lang="de">Deutsch</button>
+      </nav>
+    </div>
+
+    <section class="hero">
+      <h1 id="doc-title">NarrAI Data Deletion Request</h1>
+      <p class="meta" id="doc-meta"></p>
+    </section>
+
+    <article id="en" class="panel is-active card" lang="en">
+      <p class="lede">Use this page to delete NarrAI data yourself in the app, or to request deletion of your account and cloud data from Neareng.</p>
+
+      <h2>1. Delete data in the app (fastest)</h2>
+      <ol>
+        <li>Open <strong>NarrAI → Settings</strong> (or Account).</li>
+        <li><strong>Delete cloud data</strong> — removes synced library metadata from the cloud. Books and audio on this device stay local; your sign-in is not deleted.</li>
+        <li>Delete local library / wipe local data options in Settings if you also want files, progress, annotations, and generated audio cache removed from the device.</li>
+        <li>For a Premium title, use <strong>Delete cloud copy</strong> on that book to remove the premium cloud audiobook while keeping local book text.</li>
+        <li>Sign out when finished, if you no longer want the account linked on this device.</li>
+      </ol>
+
+      <h2>2. Request full account / cloud deletion by email</h2>
+      <p>If you want Neareng to delete your NarrAI account and associated cloud data, email us:</p>
+      <div class="callout">
+        <a href="mailto:narrai.support@neareng.com?subject=NarrAI%20data%20deletion%20request">narrai.support@neareng.com</a>
+        <div>Subject: <strong>NarrAI data deletion request</strong></div>
+      </div>
+      <p>Please include:</p>
+      <ul>
+        <li>The email address used for your NarrAI account</li>
+        <li>Whether you want account deletion, cloud metadata deletion, Premium cloud audio deletion, or all of the above</li>
+        <li>Any extra detail that helps us find your account (optional)</li>
+      </ul>
+      <p>We aim to confirm and complete eligible deletion requests within <strong>30 days</strong>. We may keep limited records when required by law (for example fraud prevention, tax, or accounting related to Google Play purchases).</p>
+
+      <h2>3. What we delete</h2>
+      <ul>
+        <li>Account profile data tied to your NarrAI login (when account deletion is requested)</li>
+        <li>Synced library metadata (titles, progress, bookmarks/highlights/notes)</li>
+        <li>Premium passage/audio artifacts stored for your account, when requested</li>
+      </ul>
+
+      <h2>4. What we may not be able to delete from this request alone</h2>
+      <ul>
+        <li>Files that exist only on your device — uninstall NarrAI or use in-app local wipe</li>
+        <li>Google Play purchase history held by Google</li>
+        <li>Crash diagnostics already aggregated by Firebase Crashlytics, subject to that product’s retention</li>
+      </ul>
+
+      <h2>5. Privacy policy</h2>
+      <p>More detail: <a href="../privacy-policy/">NarrAI Privacy Policy</a>.</p>
+      <a class="back-top" href="#">Back to language selection</a>
+    </article>
+
+    <article id="pt" class="panel card" lang="pt-BR" hidden>
+      <p class="lede">Use esta página para apagar dados do NarrAI no app ou solicitar à Neareng a exclusão da sua conta e dos dados na nuvem.</p>
+
+      <h2>1. Apagar dados no app (mais rápido)</h2>
+      <ol>
+        <li>Abra <strong>NarrAI → Configurações</strong> (ou Conta).</li>
+        <li><strong>Excluir dados na nuvem</strong> — remove metadados sincronizados da biblioteca. Livros e áudio neste dispositivo permanecem; o login não é apagado.</li>
+        <li>Use as opções de apagar biblioteca/dados locais se também quiser remover arquivos, progresso, anotações e cache de áudio do aparelho.</li>
+        <li>Em um título Premium, use <strong>Excluir cópia na nuvem</strong> para remover o audiolivro Premium remoto, mantendo o texto local.</li>
+        <li>Saia da conta se não quiser mais vinculá-la a este dispositivo.</li>
+      </ol>
+
+      <h2>2. Solicitar exclusão completa por e-mail</h2>
+      <p>Para pedirmos a exclusão da conta NarrAI e dos dados associados na nuvem, envie um e-mail:</p>
+      <div class="callout">
+        <a href="mailto:narrai.support@neareng.com?subject=Solicitacao%20de%20exclusao%20de%20dados%20NarrAI">narrai.support@neareng.com</a>
+        <div>Assunto: <strong>Solicitação de exclusão de dados NarrAI</strong></div>
+      </div>
+      <p>Inclua:</p>
+      <ul>
+        <li>O e-mail da conta NarrAI</li>
+        <li>Se deseja exclusão da conta, dos metadados na nuvem, do áudio Premium na nuvem, ou de tudo</li>
+        <li>Detalhes opcionais que ajudem a localizar a conta</li>
+      </ul>
+      <p>Buscamos confirmar e concluir pedidos elegíveis em até <strong>30 dias</strong>. Podemos manter registros limitados quando a lei exigir (por exemplo prevenção a fraudes ou obrigações ligadas a compras no Google Play).</p>
+
+      <h2>3. O que apagamos</h2>
+      <ul>
+        <li>Dados de perfil da conta NarrAI (quando solicitada a exclusão da conta)</li>
+        <li>Metadados sincronizados da biblioteca (títulos, progresso, favoritos/destaques/notas)</li>
+        <li>Artefatos Premium de passagem/áudio da conta, quando solicitados</li>
+      </ul>
+
+      <h2>4. O que este pedido sozinho pode não apagar</h2>
+      <ul>
+        <li>Arquivos só no dispositivo — desinstale o NarrAI ou use a limpeza local no app</li>
+        <li>Histórico de compras do Google Play mantido pelo Google</li>
+        <li>Diagnósticos de falha já agregados no Firebase Crashlytics, conforme a retenção desse produto</li>
+      </ul>
+
+      <h2>5. Política de privacidade</h2>
+      <p>Mais detalhes: <a href="../privacy-policy/">Política de Privacidade do NarrAI</a>.</p>
+      <a class="back-top" href="#">Voltar à seleção de idioma</a>
+    </article>
+
+    <article id="fr" class="panel card" lang="fr" hidden>
+      <p class="lede">Utilisez cette page pour supprimer des données NarrAI dans l’app, ou pour demander à Neareng la suppression de votre compte et de vos données cloud.</p>
+
+      <h2>1. Suppression dans l’app (le plus rapide)</h2>
+      <ol>
+        <li>Ouvrez <strong>NarrAI → Paramètres</strong> (ou Compte).</li>
+        <li><strong>Supprimer les données cloud</strong> — retire les métadonnées synchronisées. Les livres/audio sur l’appareil restent ; la connexion n’est pas supprimée.</li>
+        <li>Utilisez l’effacement local pour retirer fichiers, progression, annotations et cache audio de l’appareil.</li>
+        <li>Pour un titre Premium, utilisez <strong>Supprimer la copie cloud</strong>.</li>
+        <li>Déconnectez-vous si besoin.</li>
+      </ol>
+
+      <h2>2. Demande par e-mail</h2>
+      <div class="callout">
+        <a href="mailto:narrai.support@neareng.com?subject=Demande%20de%20suppression%20des%20donnees%20NarrAI">narrai.support@neareng.com</a>
+        <div>Objet : <strong>Demande de suppression des données NarrAI</strong></div>
+      </div>
+      <p>Indiquez l’e-mail du compte et ce que vous voulez supprimer. Nous visons un traitement sous <strong>30 jours</strong>, sous réserve d’obligations légales.</p>
+
+      <h2>3. Ce que nous supprimons</h2>
+      <ul>
+        <li>Profil de compte (si demandé)</li>
+        <li>Métadonnées de bibliothèque synchronisées</li>
+        <li>Artefacts Premium cloud associés, si demandés</li>
+      </ul>
+
+      <h2>4. Limites</h2>
+      <ul>
+        <li>Fichiers uniquement sur l’appareil</li>
+        <li>Historique d’achats Google Play</li>
+        <li>Diagnostics Crashlytics déjà agrégés</li>
+      </ul>
+
+      <h2>5. Confidentialité</h2>
+      <p><a href="../privacy-policy/">Politique de confidentialité NarrAI</a>.</p>
+      <a class="back-top" href="#">Retour au choix de langue</a>
+    </article>
+
+    <article id="es" class="panel card" lang="es" hidden>
+      <p class="lede">Usa esta página para borrar datos de NarrAI en la app o para solicitar a Neareng la eliminación de tu cuenta y datos en la nube.</p>
+
+      <h2>1. Borrar en la app (más rápido)</h2>
+      <ol>
+        <li>Abre <strong>NarrAI → Ajustes</strong> (o Cuenta).</li>
+        <li><strong>Eliminar datos en la nube</strong> — quita metadatos sincronizados. Los libros/audio del dispositivo permanecen; el inicio de sesión no se elimina.</li>
+        <li>Usa el borrado local para quitar archivos, progreso, anotaciones y caché de audio del dispositivo.</li>
+        <li>En un título Premium, usa <strong>Eliminar copia en la nube</strong>.</li>
+        <li>Cierra sesión si lo deseas.</li>
+      </ol>
+
+      <h2>2. Solicitud por correo</h2>
+      <div class="callout">
+        <a href="mailto:narrai.support@neareng.com?subject=Solicitud%20de%20eliminacion%20de%20datos%20NarrAI">narrai.support@neareng.com</a>
+        <div>Asunto: <strong>Solicitud de eliminación de datos NarrAI</strong></div>
+      </div>
+      <p>Incluye el correo de la cuenta y qué quieres eliminar. Procuramos completar solicitudes elegibles en <strong>30 días</strong>, salvo obligaciones legales.</p>
+
+      <h2>3. Qué eliminamos</h2>
+      <ul>
+        <li>Perfil de cuenta (si se solicita)</li>
+        <li>Metadatos de biblioteca sincronizados</li>
+        <li>Artefactos Premium en la nube, si se solicitan</li>
+      </ul>
+
+      <h2>4. Límites</h2>
+      <ul>
+        <li>Archivos solo en el dispositivo</li>
+        <li>Historial de compras de Google Play</li>
+        <li>Diagnósticos de Crashlytics ya agregados</li>
+      </ul>
+
+      <h2>5. Privacidad</h2>
+      <p><a href="../privacy-policy/">Política de privacidad de NarrAI</a>.</p>
+      <a class="back-top" href="#">Volver a la selección de idioma</a>
+    </article>
+
+    <article id="it" class="panel card" lang="it" hidden>
+      <p class="lede">Usa questa pagina per eliminare i dati NarrAI nell’app o per richiedere a Neareng la cancellazione dell’account e dei dati cloud.</p>
+
+      <h2>1. Eliminazione nell’app (più veloce)</h2>
+      <ol>
+        <li>Apri <strong>NarrAI → Impostazioni</strong> (o Account).</li>
+        <li><strong>Elimina dati cloud</strong> — rimuove i metadati sincronizzati. Libri/audio sul dispositivo restano; l’accesso non viene eliminato.</li>
+        <li>Usa la cancellazione locale per rimuovere file, progressi, annotazioni e cache audio dal dispositivo.</li>
+        <li>Per un titolo Premium, usa <strong>Elimina copia cloud</strong>.</li>
+        <li>Esci dall’account se necessario.</li>
+      </ol>
+
+      <h2>2. Richiesta via e-mail</h2>
+      <div class="callout">
+        <a href="mailto:narrai.support@neareng.com?subject=Richiesta%20di%20cancellazione%20dati%20NarrAI">narrai.support@neareng.com</a>
+        <div>Oggetto: <strong>Richiesta di cancellazione dati NarrAI</strong></div>
+      </div>
+      <p>Indica l’e-mail dell’account e cosa vuoi cancellare. Puntiamo a completare le richieste idonee entro <strong>30 giorni</strong>, salvo obblighi di legge.</p>
+
+      <h2>3. Cosa cancelliamo</h2>
+      <ul>
+        <li>Profilo account (se richiesto)</li>
+        <li>Metadati di libreria sincronizzati</li>
+        <li>Artefatti Premium cloud, se richiesti</li>
+      </ul>
+
+      <h2>4. Limiti</h2>
+      <ul>
+        <li>File solo sul dispositivo</li>
+        <li>Cronologia acquisti Google Play</li>
+        <li>Diagnostica Crashlytics già aggregata</li>
+      </ul>
+
+      <h2>5. Privacy</h2>
+      <p><a href="../privacy-policy/">Informativa sulla privacy di NarrAI</a>.</p>
+      <a class="back-top" href="#">Torna alla selezione della lingua</a>
+    </article>
+
+    <article id="de" class="panel card" lang="de" hidden>
+      <p class="lede">Nutzen Sie diese Seite, um NarrAI-Daten in der App zu löschen oder bei Neareng die Löschung von Konto und Cloud-Daten zu beantragen.</p>
+
+      <h2>1. In der App löschen (am schnellsten)</h2>
+      <ol>
+        <li>Öffnen Sie <strong>NarrAI → Einstellungen</strong> (oder Konto).</li>
+        <li><strong>Cloud-Daten löschen</strong> — entfernt synchronisierte Bibliotheksmetadaten. Bücher/Audio auf dem Gerät bleiben; die Anmeldung wird nicht gelöscht.</li>
+        <li>Nutzen Sie die lokale Löschung für Dateien, Fortschritt, Annotationen und Audio-Cache auf dem Gerät.</li>
+        <li>Bei einem Premium-Titel: <strong>Cloud-Kopie löschen</strong>.</li>
+        <li>Melden Sie sich ab, falls gewünscht.</li>
+      </ol>
+
+      <h2>2. Anfrage per E-Mail</h2>
+      <div class="callout">
+        <a href="mailto:narrai.support@neareng.com?subject=NarrAI%20Datenloeschungsanfrage">narrai.support@neareng.com</a>
+        <div>Betreff: <strong>NarrAI Datenlöschungsanfrage</strong></div>
+      </div>
+      <p>Nennen Sie die Konto-E-Mail und den gewünschten Umfang. Wir streben die Bearbeitung innerhalb von <strong>30 Tagen</strong> an, vorbehaltlich gesetzlicher Pflichten.</p>
+
+      <h2>3. Was wir löschen</h2>
+      <ul>
+        <li>Kontoprofil (bei Kontolöschung)</li>
+        <li>Synchronisierte Bibliotheksmetadaten</li>
+        <li>Zugehörige Premium-Cloud-Artefakte, sofern beantragt</li>
+      </ul>
+
+      <h2>4. Grenzen</h2>
+      <ul>
+        <li>Nur lokal vorhandene Dateien</li>
+        <li>Google-Play-Kaufhistorie bei Google</li>
+        <li>Bereits aggregierte Crashlytics-Diagnosen</li>
+      </ul>
+
+      <h2>5. Datenschutz</h2>
+      <p><a href="../privacy-policy/">Datenschutzerklärung von NarrAI</a>.</p>
+      <a class="back-top" href="#">Zurück zur Sprachauswahl</a>
+    </article>
+
+    <footer>© Neareng · NarrAI data deletion</footer>
+  </div>
+
+  <script>
+    (function () {
+      var titles = {
+        en: "NarrAI Data Deletion Request",
+        pt: "Solicitação de exclusão de dados do NarrAI",
+        fr: "Demande de suppression des données NarrAI",
+        es: "Solicitud de eliminación de datos de NarrAI",
+        it: "Richiesta di cancellazione dati NarrAI",
+        de: "NarrAI-Datenlöschungsanfrage"
+      };
+      var metas = {
+        en: [["Last updated", "2026-12-04"], ["App", "NarrAI"], ["Contact", "narrai.support@neareng.com"]],
+        pt: [["Atualizado em", "2026-12-04"], ["App", "NarrAI"], ["Contato", "narrai.support@neareng.com"]],
+        fr: [["Mis à jour", "2026-12-04"], ["App", "NarrAI"], ["Contact", "narrai.support@neareng.com"]],
+        es: [["Actualizado", "2026-12-04"], ["App", "NarrAI"], ["Contacto", "narrai.support@neareng.com"]],
+        it: [["Aggiornato", "2026-12-04"], ["App", "NarrAI"], ["Contatto", "narrai.support@neareng.com"]],
+        de: [["Aktualisiert", "2026-12-04"], ["App", "NarrAI"], ["Kontakt", "narrai.support@neareng.com"]]
+      };
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".lang-nav button"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+      var titleEl = document.getElementById("doc-title");
+      var metaEl = document.getElementById("doc-meta");
+
+      function renderMeta(lang) {
+        var rows = metas[lang] || metas.en;
+        metaEl.innerHTML = rows.map(function (row, index) {
+          if (index === 2) {
+            return "<span><strong>" + row[0] + ":</strong> <a href=\"mailto:" + row[1] + "\">" + row[1] + "</a></span>";
+          }
+          return "<span><strong>" + row[0] + ":</strong> " + row[1] + "</span>";
+        }).join("");
+      }
+
+      function setLang(lang, pushHash) {
+        if (!titles[lang]) lang = "en";
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-selected", btn.getAttribute("data-lang") === lang ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          var active = panel.id === lang;
+          panel.classList.toggle("is-active", active);
+          if (active) panel.removeAttribute("hidden");
+          else panel.setAttribute("hidden", "");
+        });
+        titleEl.textContent = titles[lang];
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+        document.title = titles[lang] + " · Neareng";
+        renderMeta(lang);
+        if (pushHash) history.replaceState(null, "", "#" + lang);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-lang"), true);
+        });
+      });
+
+      setLang((location.hash || "#en").replace("#", ""), false);
+    })();
+  </script>
+</body>
+</html>
