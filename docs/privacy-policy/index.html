@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NarrAI Privacy Policy · Neareng</title>
+  <meta name="description" content="Privacy policy for the NarrAI Android app by Neareng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --surface: #fffdf8;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #e4dccf;
+      --accent: #0f5c4c;
+      --accent-soft: #e4f0ec;
+      --shadow: 0 12px 40px rgba(28, 25, 21, 0.08);
+      --radius: 16px;
+      --max: 46rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, #efe6d6 0, transparent 42%),
+        linear-gradient(180deg, #fbf8f2 0%, var(--bg) 100%);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
+
+    .shell {
+      width: min(calc(100% - 2rem), 56rem);
+      margin: 0 auto;
+      padding: 1.25rem 0 4rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(247, 243, 236, 0.88);
+      border-bottom: 1px solid rgba(228, 220, 207, 0.85);
+      margin: 0 -1rem 1.5rem;
+      padding: 0.85rem 1rem 1rem;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .brand {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+
+    .lang-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .lang-nav button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-nav button:hover { border-color: #cbbfaa; }
+    .lang-nav button[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow);
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+    }
+
+    .meta {
+      display: grid;
+      gap: 0.35rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    .meta strong { color: var(--ink); font-weight: 600; }
+
+    .panel { display: none; }
+    .panel.is-active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.25rem, 2.5vw, 1.85rem);
+      box-shadow: var(--shadow);
+    }
+
+    .lede {
+      font-size: 1.08rem;
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+    }
+
+    .card h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.2rem;
+      margin: 1.6rem 0 0.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card h2:first-of-type { margin-top: 0; }
+
+    .card ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    .card li { margin: 0.45rem 0; }
+    .card li strong { font-weight: 700; }
+
+    .back-top {
+      display: inline-flex;
+      margin-top: 1.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 0.55rem 0.95rem;
+    }
+
+    .back-top:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 1.75rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .lang-nav button { flex: 1 1 calc(50% - 0.45rem); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand-row">
+        <div class="brand">Neareng <span>· NarrAI</span></div>
+        <a href="../">Legal home</a>
+      </div>
+      <nav class="lang-nav" aria-label="Language">
+        <button type="button" data-lang="en" aria-selected="true">English</button>
+        <button type="button" data-lang="pt">Português</button>
+        <button type="button" data-lang="fr">Français</button>
+        <button type="button" data-lang="es">Español</button>
+        <button type="button" data-lang="it">Italiano</button>
+        <button type="button" data-lang="de">Deutsch</button>
+      </nav>
+    </div>
+
+    <section class="hero">
+      <h1 id="doc-title">NarrAI Privacy Policy</h1>
+      <p class="meta" id="doc-meta">
+        <span><strong>Effective date:</strong> 2026-12-04</span>
+        <span><strong>Controller:</strong> Neareng (“we”, “us”)</span>
+        <span><strong>Contact:</strong> <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></span>
+      </p>
+    </section>
+
+    <article id="en" class="panel is-active card" lang="en">
+      <p class="lede">NarrAI is an Android app that lets you import books you already own and listen with on-device or cloud AI narration.</p>
+
+      <h2>1. Data we process</h2>
+      <ul>
+        <li><strong>On device:</strong> book files you import, generated audio, reading state, and settings stored locally.</li>
+        <li><strong>Account (optional):</strong> email, display name, authentication identifiers via Firebase Authentication (Google and/or email/password).</li>
+        <li><strong>Sync (only if you sign in and sync is on):</strong> library metadata (title, author, format, language/voice preferences), reading and listening positions, bookmarks, highlights, and notes. We do <strong>not</strong> sync original ebook files or generated audio files for library sync.</li>
+        <li><strong>Premium cloud narration (only when you generate Premium audio):</strong> selected passage text from your imported book is uploaded to our servers to create audio. The original EPUB/PDF file remains on your device and is not uploaded for that purpose.</li>
+        <li><strong>Purchases:</strong> Google Play processes payments. We receive purchase tokens / product identifiers needed to unlock credits or features.</li>
+        <li><strong>Diagnostics:</strong> crash and stability data via Firebase Crashlytics (device/app state needed to fix bugs).</li>
+        <li><strong>Permissions:</strong> network access; notifications and foreground media playback for listening with the screen off.</li>
+      </ul>
+
+      <h2>2. Why we process data</h2>
+      <p>Provide the app, sync across devices you link, generate Premium audio you request, fulfill purchases, improve reliability, and respond to support requests.</p>
+
+      <h2>3. Sharing</h2>
+      <p>We use processors such as Google (Firebase Auth, Firestore, Crashlytics, Play Billing) and our cloud hosting for Premium jobs. We do not sell personal data. We may disclose data if required by law.</p>
+
+      <h2>4. Retention</h2>
+      <p>Local data stays until you delete it or uninstall. Account and sync data remain while the account exists or until you delete cloud data in-app / request deletion. Premium passage/audio artifacts are kept as needed to deliver and restore Premium generations you requested, then deleted according to our operational retention.</p>
+
+      <h2>5. Your choices</h2>
+      <p>Use NarrAI without an account. Turn off sync, delete local data, delete cloud data, or sign out in Settings. Email <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a> to request account deletion or ask privacy questions.</p>
+
+      <h2>6. Children</h2>
+      <p>NarrAI is not directed at children under 13 (or the equivalent minimum age in your country).</p>
+
+      <h2>7. International transfers</h2>
+      <p>Processors may store data in other countries with appropriate safeguards offered by those providers.</p>
+
+      <h2>8. Changes</h2>
+      <p>We may update this policy. The effective date above will change when we do. Continued use after an update means you accept the revised policy where allowed by law.</p>
+
+      <h2>9. Contact</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Back to language selection</a>
+    </article>
+
+    <article id="pt" class="panel card" lang="pt-BR" hidden>
+      <p class="lede">O NarrAI é um app Android que permite importar livros que você já possui e ouvi-los com narração de IA no dispositivo ou na nuvem.</p>
+
+      <h2>1. Dados que tratamos</h2>
+      <ul>
+        <li><strong>No dispositivo:</strong> arquivos de livros importados, áudio gerado, estado de leitura e configurações.</li>
+        <li><strong>Conta (opcional):</strong> e-mail, nome de exibição e identificadores de autenticação via Firebase Authentication (Google e/ou e-mail/senha).</li>
+        <li><strong>Sincronização (somente se você entrar e a sync estiver ativa):</strong> metadados da biblioteca (título, autor, formato, preferências de idioma/voz), posições de leitura/escuta, favoritos, destaques e notas. <strong>Não</strong> sincronizamos arquivos ebook originais nem áudio gerado na sync da biblioteca.</li>
+        <li><strong>Narração Premium na nuvem (somente ao gerar áudio Premium):</strong> o texto das passagens selecionadas do livro importado é enviado aos nossos servidores para gerar áudio. O arquivo EPUB/PDF original permanece no dispositivo e não é enviado para esse fim.</li>
+        <li><strong>Compras:</strong> o Google Play processa pagamentos. Recebemos tokens/identificadores de produto necessários para liberar créditos ou recursos.</li>
+        <li><strong>Diagnóstico:</strong> dados de falhas via Firebase Crashlytics.</li>
+        <li><strong>Permissões:</strong> internet; notificações e reprodução em primeiro plano para ouvir com a tela desligada.</li>
+      </ul>
+
+      <h2>2. Finalidades</h2>
+      <p>Fornecer o app, sincronizar dispositivos vinculados, gerar áudio Premium solicitado, cumprir compras, melhorar estabilidade e atender suporte.</p>
+
+      <h2>3. Compartilhamento</h2>
+      <p>Usamos processadores como Google (Firebase Auth, Firestore, Crashlytics, Play Billing) e hospedagem em nuvem para jobs Premium. Não vendemos dados pessoais. Podemos divulgar dados se a lei exigir.</p>
+
+      <h2>4. Retenção</h2>
+      <p>Dados locais até você apagar ou desinstalar. Dados de conta/sync enquanto a conta existir ou até exclusão na nuvem / pedido seu. Artefatos Premium conforme necessário para entregar/restaurar gerações solicitadas.</p>
+
+      <h2>5. Suas escolhas</h2>
+      <p>Usar sem conta; desligar sync; apagar dados locais/na nuvem; sair da conta. Contato: <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>6. Crianças</h2>
+      <p>O NarrAI não se destina a menores de 13 anos (ou idade mínima equivalente no seu país).</p>
+
+      <h2>7. Transferências internacionais</h2>
+      <p>Processadores podem armazenar dados em outros países com salvaguardas dos provedores.</p>
+
+      <h2>8. Alterações</h2>
+      <p>Podemos atualizar esta política. A data de vigência será alterada. O uso contínuo após a atualização pode significar aceitação, quando a lei permitir.</p>
+
+      <h2>9. Contato</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Voltar à seleção de idioma</a>
+    </article>
+
+    <article id="fr" class="panel card" lang="fr" hidden>
+      <p class="lede">NarrAI est une application Android qui vous permet d’importer des livres que vous possédez déjà et de les écouter avec une narration IA sur l’appareil ou dans le cloud.</p>
+
+      <h2>1. Données traitées</h2>
+      <ul>
+        <li><strong>Sur l’appareil :</strong> fichiers importés, audio généré, état de lecture et réglages.</li>
+        <li><strong>Compte (facultatif) :</strong> e-mail, nom affiché et identifiants d’authentification via Firebase Authentication (Google et/ou e-mail/mot de passe).</li>
+        <li><strong>Sync (si connecté et sync activée) :</strong> métadonnées de bibliothèque, positions de lecture/écoute, signets, surlignages et notes. Nous ne synchronisons <strong>pas</strong> les fichiers ebook ni l’audio généré pour la sync bibliothèque.</li>
+        <li><strong>Narration Premium cloud (lors d’une génération Premium) :</strong> le texte des passages sélectionnés est envoyé à nos serveurs. Le fichier EPUB/PDF original reste sur l’appareil.</li>
+        <li><strong>Achats :</strong> Google Play traite les paiements ; nous recevons les jetons / IDs produit nécessaires.</li>
+        <li><strong>Diagnostics :</strong> Firebase Crashlytics.</li>
+        <li><strong>Autorisations :</strong> Internet ; notifications et lecture multimédia en premier plan.</li>
+      </ul>
+
+      <h2>2. Finalités</h2>
+      <p>Fournir l’app, synchroniser les appareils liés, générer l’audio Premium demandé, honorer les achats, fiabiliser le service et répondre au support.</p>
+
+      <h2>3. Partage</h2>
+      <p>Prestataires Google (Auth, Firestore, Crashlytics, Play Billing) et hébergement cloud Premium. Pas de vente de données personnelles. Divulgation possible si la loi l’exige.</p>
+
+      <h2>4. Conservation</h2>
+      <p>Données locales jusqu’à suppression/désinstallation. Compte/sync tant que le compte existe ou jusqu’à suppression. Artefacts Premium selon les besoins de livraison/restauration.</p>
+
+      <h2>5. Vos choix</h2>
+      <p>Utiliser sans compte ; désactiver la sync ; supprimer données locales/cloud ; se déconnecter. Contact : <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>6. Enfants</h2>
+      <p>NarrAI n’est pas destiné aux enfants de moins de 13 ans (ou âge minimum équivalent).</p>
+
+      <h2>7. Transferts</h2>
+      <p>Les prestataires peuvent stocker des données dans d’autres pays avec leurs garanties.</p>
+
+      <h2>8. Modifications</h2>
+      <p>Nous pouvons mettre à jour cette politique (nouvelle date d’effet).</p>
+
+      <h2>9. Contact</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Retour au choix de langue</a>
+    </article>
+
+    <article id="es" class="panel card" lang="es" hidden>
+      <p class="lede">NarrAI es una app Android que te permite importar libros que ya posees y escucharlos con narración de IA en el dispositivo o en la nube.</p>
+
+      <h2>1. Datos que tratamos</h2>
+      <ul>
+        <li><strong>En el dispositivo:</strong> archivos importados, audio generado, estado de lectura y ajustes.</li>
+        <li><strong>Cuenta (opcional):</strong> correo, nombre visible e identificadores de autenticación vía Firebase Authentication (Google y/o correo/contraseña).</li>
+        <li><strong>Sincronización (si inicias sesión y la sync está activa):</strong> metadatos de biblioteca, posiciones de lectura/escucha, marcadores, resaltados y notas. <strong>No</strong> sincronizamos archivos ebook ni audio generado en la sync de biblioteca.</li>
+        <li><strong>Narración Premium en la nube (al generar audio Premium):</strong> se sube el texto de los pasajes seleccionados. El EPUB/PDF original permanece en el dispositivo.</li>
+        <li><strong>Compras:</strong> Google Play procesa pagos; recibimos tokens / IDs de producto necesarios.</li>
+        <li><strong>Diagnóstico:</strong> Firebase Crashlytics.</li>
+        <li><strong>Permisos:</strong> Internet; notificaciones y reproducción multimedia en primer plano.</li>
+      </ul>
+
+      <h2>2. Finalidades</h2>
+      <p>Prestar la app, sincronizar dispositivos vinculados, generar audio Premium solicitado, cumplir compras, mejorar estabilidad y dar soporte.</p>
+
+      <h2>3. Compartición</h2>
+      <p>Procesadores de Google (Auth, Firestore, Crashlytics, Play Billing) y hosting cloud Premium. No vendemos datos personales. Podemos revelarlos si la ley lo exige.</p>
+
+      <h2>4. Conservación</h2>
+      <p>Datos locales hasta borrar/desinstalar. Cuenta/sync mientras exista la cuenta o hasta borrado. Artefactos Premium según entrega/restauración.</p>
+
+      <h2>5. Tus opciones</h2>
+      <p>Usar sin cuenta; desactivar sync; borrar datos locales/nube; cerrar sesión. Contacto: <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>6. Menores</h2>
+      <p>NarrAI no está dirigido a menores de 13 años (o edad mínima equivalente).</p>
+
+      <h2>7. Transferencias</h2>
+      <p>Los procesadores pueden almacenar datos en otros países con sus salvaguardas.</p>
+
+      <h2>8. Cambios</h2>
+      <p>Podemos actualizar esta política (cambia la fecha de vigencia).</p>
+
+      <h2>9. Contacto</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Volver a la selección de idioma</a>
+    </article>
+
+    <article id="it" class="panel card" lang="it" hidden>
+      <p class="lede">NarrAI è un’app Android che consente di importare libri già in tuo possesso e ascoltarli con narrazione IA sul dispositivo o nel cloud.</p>
+
+      <h2>1. Dati trattati</h2>
+      <ul>
+        <li><strong>Sul dispositivo:</strong> file importati, audio generato, stato di lettura e impostazioni.</li>
+        <li><strong>Account (facoltativo):</strong> e-mail, nome visualizzato e identificativi di autenticazione tramite Firebase Authentication (Google e/o e-mail/password).</li>
+        <li><strong>Sync (se accedi e la sync è attiva):</strong> metadati della libreria, posizioni di lettura/ascolto, segnalibri, evidenziazioni e note. <strong>Non</strong> sincronizziamo file ebook né audio generato per la sync della libreria.</li>
+        <li><strong>Narrazione Premium cloud (quando generi audio Premium):</strong> viene caricato il testo dei passaggi selezionati. Il file EPUB/PDF originale resta sul dispositivo.</li>
+        <li><strong>Acquisti:</strong> Google Play gestisce i pagamenti; riceviamo token / ID prodotto necessari.</li>
+        <li><strong>Diagnostica:</strong> Firebase Crashlytics.</li>
+        <li><strong>Autorizzazioni:</strong> Internet; notifiche e riproduzione multimedia in primo piano.</li>
+      </ul>
+
+      <h2>2. Finalità</h2>
+      <p>Fornire l’app, sincronizzare dispositivi collegati, generare audio Premium richiesto, evadere acquisti, migliorare l’affidabilità e fornire supporto.</p>
+
+      <h2>3. Condivisione</h2>
+      <p>Processori Google (Auth, Firestore, Crashlytics, Play Billing) e hosting cloud Premium. Non vendiamo dati personali. Possibile divulgazione se richiesto dalla legge.</p>
+
+      <h2>4. Conservazione</h2>
+      <p>Dati locali fino a eliminazione/disinstallazione. Account/sync finché l’account esiste o fino a cancellazione. Artefatti Premium secondo consegna/ripristino.</p>
+
+      <h2>5. Le tue scelte</h2>
+      <p>Usare senza account; disattivare sync; eliminare dati locali/cloud; uscire. Contatto: <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>6. Minori</h2>
+      <p>NarrAI non è rivolto a minori di 13 anni (o età minima equivalente).</p>
+
+      <h2>7. Trasferimenti</h2>
+      <p>I processori possono conservare dati in altri Paesi con le loro garanzie.</p>
+
+      <h2>8. Modifiche</h2>
+      <p>Possiamo aggiornare questa informativa (nuova data di efficacia).</p>
+
+      <h2>9. Contatto</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Torna alla selezione della lingua</a>
+    </article>
+
+    <article id="de" class="panel card" lang="de" hidden>
+      <p class="lede">NarrAI ist eine Android-App, mit der Sie Bücher, die Sie bereits besitzen, importieren und mit KI-Erzählung auf dem Gerät oder in der Cloud anhören können.</p>
+
+      <h2>1. Verarbeitete Daten</h2>
+      <ul>
+        <li><strong>Auf dem Gerät:</strong> importierte Buchdateien, erzeugtes Audio, Lesestatus und Einstellungen.</li>
+        <li><strong>Konto (optional):</strong> E-Mail, Anzeigename und Authentifizierungs-IDs über Firebase Authentication (Google und/oder E-Mail/Passwort).</li>
+        <li><strong>Sync (nur bei Anmeldung und aktiver Sync):</strong> Bibliotheksmetadaten, Lese-/Hörpositionen, Lesezeichen, Markierungen und Notizen. Wir synchronisieren <strong>keine</strong> Original-E-Book-Dateien und kein erzeugtes Audio für die Bibliotheks-Sync.</li>
+        <li><strong>Premium-Cloud-Erzählung (nur bei Premium-Erzeugung):</strong> ausgewählter Abschnittstext wird auf unsere Server hochgeladen. Die Original-EPUB/PDF-Datei bleibt auf dem Gerät.</li>
+        <li><strong>Käufe:</strong> Google Play verarbeitet Zahlungen; wir erhalten benötigte Kauf-Token / Produkt-IDs.</li>
+        <li><strong>Diagnose:</strong> Firebase Crashlytics.</li>
+        <li><strong>Berechtigungen:</strong> Internet; Benachrichtigungen und Vordergrund-Medienwiedergabe.</li>
+      </ul>
+
+      <h2>2. Zwecke</h2>
+      <p>App bereitstellen, verknüpfte Geräte synchronisieren, angefordertes Premium-Audio erzeugen, Käufe erfüllen, Stabilität verbessern und Support leisten.</p>
+
+      <h2>3. Weitergabe</h2>
+      <p>Auftragsverarbeiter wie Google (Auth, Firestore, Crashlytics, Play Billing) und Cloud-Hosting für Premium-Jobs. Kein Verkauf personenbezogener Daten. Offenlegung nur wenn gesetzlich erforderlich.</p>
+
+      <h2>4. Speicherdauer</h2>
+      <p>Lokale Daten bis Löschung/Deinstallation. Konto/Sync solange das Konto besteht oder bis Cloud-Löschung. Premium-Artefakte nach Bedarf für Lieferung/Wiederherstellung.</p>
+
+      <h2>5. Ihre Wahlmöglichkeiten</h2>
+      <p>Ohne Konto nutzen; Sync aus; lokale/Cloud-Daten löschen; abmelden. Kontakt: <a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a>.</p>
+
+      <h2>6. Kinder</h2>
+      <p>NarrAI richtet sich nicht an Kinder unter 13 Jahren (oder dem entsprechenden Mindestalter).</p>
+
+      <h2>7. Internationale Übermittlungen</h2>
+      <p>Anbieter können Daten in anderen Ländern speichern, mit deren Schutzmaßnahmen.</p>
+
+      <h2>8. Änderungen</h2>
+      <p>Wir können diese Erklärung aktualisieren (neues Gültigkeitsdatum).</p>
+
+      <h2>9. Kontakt</h2>
+      <p><a href="mailto:narrai.support@neareng.com">narrai.support@neareng.com</a></p>
+      <a class="back-top" href="#">Zurück zur Sprachauswahl</a>
+    </article>
+
+    <footer>© Neareng · NarrAI privacy policy</footer>
+  </div>
+
+  <script>
+    (function () {
+      var titles = {
+        en: "NarrAI Privacy Policy",
+        pt: "Política de Privacidade do NarrAI",
+        fr: "Politique de confidentialité NarrAI",
+        es: "Política de privacidad de NarrAI",
+        it: "Informativa sulla privacy di NarrAI",
+        de: "Datenschutzerklärung von NarrAI"
+      };
+      var metas = {
+        en: [
+          ["Effective date", "2026-12-04"],
+          ["Controller", "Neareng (“we”, “us”)"],
+          ["Contact", "narrai.support@neareng.com"]
+        ],
+        pt: [
+          ["Data de vigência", "2026-12-04"],
+          ["Controlador", "Neareng (“nós”)"],
+          ["Contato", "narrai.support@neareng.com"]
+        ],
+        fr: [
+          ["Date d’effet", "2026-12-04"],
+          ["Responsable", "Neareng (« nous »)"],
+          ["Contact", "narrai.support@neareng.com"]
+        ],
+        es: [
+          ["Fecha de entrada en vigor", "2026-12-04"],
+          ["Responsable", "Neareng (« nosotros »)"],
+          ["Contacto", "narrai.support@neareng.com"]
+        ],
+        it: [
+          ["Data di efficacia", "2026-12-04"],
+          ["Titolare", "Neareng (« noi »)"],
+          ["Contatto", "narrai.support@neareng.com"]
+        ],
+        de: [
+          ["Gültig ab", "2026-12-04"],
+          ["Verantwortlicher", "Neareng („wir“)"],
+          ["Kontakt", "narrai.support@neareng.com"]
+        ]
+      };
+
+      var buttons = Array.prototype.slice.call(document.querySelectorAll(".lang-nav button"));
+      var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+      var titleEl = document.getElementById("doc-title");
+      var metaEl = document.getElementById("doc-meta");
+
+      function renderMeta(lang) {
+        var rows = metas[lang] || metas.en;
+        metaEl.innerHTML = rows.map(function (row, index) {
+          if (index === 2) {
+            return "<span><strong>" + row[0] + ":</strong> <a href=\"mailto:" + row[1] + "\">" + row[1] + "</a></span>";
+          }
+          return "<span><strong>" + row[0] + ":</strong> " + row[1] + "</span>";
+        }).join("");
+      }
+
+      function setLang(lang, pushHash) {
+        if (!titles[lang]) lang = "en";
+        buttons.forEach(function (btn) {
+          btn.setAttribute("aria-selected", btn.getAttribute("data-lang") === lang ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          var active = panel.id === lang;
+          panel.classList.toggle("is-active", active);
+          if (active) panel.removeAttribute("hidden");
+          else panel.setAttribute("hidden", "");
+        });
+        titleEl.textContent = titles[lang];
+        document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+        document.title = titles[lang] + " · Neareng";
+        renderMeta(lang);
+        if (pushHash) history.replaceState(null, "", "#" + lang);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLang(btn.getAttribute("data-lang"), true);
+        });
+      });
+
+      var initial = (location.hash || "#en").replace("#", "");
+      setLang(initial, false);
+    })();
+  </script>
+</body>
+</html>
